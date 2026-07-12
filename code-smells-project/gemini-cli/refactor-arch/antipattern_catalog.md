@@ -11,3 +11,4 @@
 | **MEDIUM** | Queries N+1 | Loop que executa uma query SQL a cada iteração, em vez de buscar todos os dados de uma vez. |
 | **LOW** | Magic Numbers | Números sem significado explícito usados diretamente no código. Ex: `if status == 2:`. |
 | **LOW** | Nomenclatura Ruim | Variáveis, funções ou classes com nomes genéricos que não descrevem seu propósito. Ex: `data`, `handle`, `Manager`. |
+| **MEDIUM** | Uso de APIs Obsoletas/Deprecadas | Uso de funções ou bibliotecas marcadas como obsoletas pela documentação, com sugestão da alternativa moderna. Ex: `moment.js` vs `date-fns`. |

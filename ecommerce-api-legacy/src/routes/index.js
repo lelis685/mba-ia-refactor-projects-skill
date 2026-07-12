@@ -1,12 +1,12 @@
-const { Router } = require('express');
+const express = require('express');
 const checkoutRoutes = require('./checkoutRoutes');
-const adminRoutes = require('./adminRoutes');
+const reportRoutes = require('./reportRoutes');
 const userRoutes = require('./userRoutes');
 
-const router = Router();
+const router = express.Router();
 
 router.use(checkoutRoutes);
-router.use(adminRoutes);
+router.use(reportRoutes);
 router.use(userRoutes);
 
 module.exports = router;

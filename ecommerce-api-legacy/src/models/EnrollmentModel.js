@@ -1,12 +1,13 @@
-const { dbQuery } = require('../database');
+const db = require('../config/db');
 
 class EnrollmentModel {
-    static async create(userId, courseId) {
-        const result = await dbQuery.run(
-            "INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)",
-            [userId, courseId]
-        );
-        return result.lastID;
+    static create(userId, courseId) {
+        return new Promise((resolve, reject) => {
+            db.run("INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)", [userId, courseId], function(err) {
+                if (err) return reject(err);
+                resolve(this.lastID);
+            });
+        });
     }
 }
 

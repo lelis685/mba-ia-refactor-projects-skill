@@ -10,7 +10,7 @@ A análise manual dos projetos-alvo revelou vulnerabilidades e "code smells" cr�
 
 -   **Críticos:** SQL Injection, credenciais hardcoded, criptografia fraca e exposição de dados sensíveis.
 -   **Altos:** "God Classes" e lógica de negócio misturada às rotas.
--   **Médios/Baixos:** Queries N+1, duplicação de código e "magic numbers".
+-   **Médios/Baixos:** Queries N+1, duplicação de código, "magic numbers"
 
 ---
 
@@ -30,9 +30,9 @@ A abordagem agnóstica é garantida por heurísticas que adaptam a refatoração
 
 A skill foi executada com sucesso nos três projetos, convertendo código monolítico em aplicações MVC mais seguras e organizadas.
 
--   **Projeto 1 (E-commerce):** 8 achados (3 Críticos, 2 Altos). Foco em corrigir SQL Injection e credenciais hardcoded.
--   **Projeto 2 (LMS):** 7 achados (2 Críticos, 2 Altos). Foco em resolver "God Class", credenciais hardcoded e otimizar queries N+1.
--   **Projeto 3 (Task Manager):** 6 achados (2 Críticos, 2 Altos). Foco em separar a lógica de negócio das rotas e corrigir credenciais hardcoded.
+-   **Projeto 1 (E-commerce / `code-smells-project`):** 8 achados (3 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver Injeção de SQL generalizada, vazamento de credenciais e acoplamento de notificações no controller.
+-   **Projeto 2 (LMS / `ecommerce-api-legacy`):** 7 achados (2 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver "God Class", credenciais hardcoded e otimizar queries N+1.
+-   **Projeto 3 (Task Manager / `task-manager-api`):** 7 achados (3 Críticos, 1 Alto, 3 Médios, 0 Baixos). Foco em resolver lógica de negócio nas rotas, credenciais hardcoded e melhorar a abstração dos models.
 
 #### Checklist de Validação
 - [x] Stack tecnológica identificada corretamente nos 3 projetos.

@@ -1,12 +1,13 @@
-const { dbQuery } = require('../database');
+const db = require('../config/db');
 
 class PaymentModel {
-    static async create(enrollmentId, amount, status) {
-        const result = await dbQuery.run(
-            "INSERT INTO payments (enrollment_id, amount, status) VALUES (?, ?, ?)",
-            [enrollmentId, amount, status]
-        );
-        return result.lastID;
+    static create(enrollmentId, amount, status) {
+        return new Promise((resolve, reject) => {
+            db.run("INSERT INTO payments (enrollment_id, amount, status) VALUES (?, ?, ?)", [enrollmentId, amount, status], function(err) {
+                if (err) return reject(err);
+                resolve(this.lastID);
+            });
+        });
     }
 }
 

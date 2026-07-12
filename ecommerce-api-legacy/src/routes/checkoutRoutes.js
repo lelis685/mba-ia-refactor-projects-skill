@@ -1,8 +1,8 @@
-const { Router } = require('express');
+const express = require('express');
 const CheckoutController = require('../controllers/CheckoutController');
 
-const router = Router();
+const router = express.Router();
 
-router.post('/api/checkout', CheckoutController.checkout);
+router.post('/checkout', CheckoutController.checkout);
 
 module.exports = router;

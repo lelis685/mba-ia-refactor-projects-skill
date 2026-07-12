@@ -1,24 +1,40 @@
-const { dbQuery } = require('../database');
+const db = require('../config/db');
 
 class UserModel {
-    static async getById(id) {
-        return await dbQuery.get("SELECT * FROM users WHERE id = ?", [id]);
+    static getByEmail(email) {
+        return new Promise((resolve, reject) => {
+            db.get("SELECT * FROM users WHERE email = ?", [email], (err, row) => {
+                if (err) return reject(err);
+                resolve(row);
+            });
+        });
     }
 
-    static async getByEmail(email) {
-        return await dbQuery.get("SELECT * FROM users WHERE email = ?", [email]);
+    static create(name, email, pass) {
+        return new Promise((resolve, reject) => {
+            db.run("INSERT INTO users (name, email, pass) VALUES (?, ?, ?)", [name, email, pass], function(err) {
+                if (err) return reject(err);
+                resolve({ id: this.lastID, name, email });
+            });
+        });
     }
 
-    static async create(name, email, password) {
-        const result = await dbQuery.run(
-            "INSERT INTO users (name, email, pass) VALUES (?, ?, ?)",
-            [name, email, password]
-        );
-        return result.lastID;
+    static getById(id) {
+        return new Promise((resolve, reject) => {
+            db.get("SELECT name, email FROM users WHERE id = ?", [id], (err, row) => {
+                if (err) return reject(err);
+                resolve(row);
+            });
+        });
     }
 
-    static async delete(id) {
-        return await dbQuery.run("DELETE FROM users WHERE id = ?", [id]);
+    static delete(id) {
+        return new Promise((resolve, reject) => {
+            db.run("DELETE FROM users WHERE id = ?", [id], function(err) {
+                if (err) return reject(err);
+                resolve(this.changes);
+            });
+        });
     }
 }
 

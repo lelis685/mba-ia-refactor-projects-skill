@@ -1,8 +1,8 @@
-const { Router } = require('express');
+const express = require('express');
 const UserController = require('../controllers/UserController');
 
-const router = Router();
+const router = express.Router();
 
-router.delete('/api/users/:id', UserController.deleteUser);
+router.delete('/users/:id', UserController.deleteUser);
 
 module.exports = router;

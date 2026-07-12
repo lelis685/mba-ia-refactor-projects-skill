@@ -1,12 +1,13 @@
-const { dbQuery } = require('../database');
+const db = require('../config/db');
 
 class AuditLogModel {
-    static async log(action) {
-        const result = await dbQuery.run(
-            "INSERT INTO audit_logs (action, created_at) VALUES (?, datetime('now'))",
-            [action]
-        );
-        return result.lastID;
+    static log(action) {
+        return new Promise((resolve, reject) => {
+            db.run("INSERT INTO audit_logs (action, created_at) VALUES (?, datetime('now'))", [action], function(err) {
+                if (err) return reject(err);
+                resolve(this.lastID);
+            });
+        });
     }
 }
 

@@ -5,7 +5,7 @@ class UserController {
         try {
             const { id } = req.params;
             await UserModel.delete(id);
-            return res.send("Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.");
+            res.send("Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.");
         } catch (error) {
             next(error);
         }

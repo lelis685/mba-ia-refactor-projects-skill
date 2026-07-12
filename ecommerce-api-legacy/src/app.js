@@ -1,25 +1,19 @@
 const express = require('express');
-const config = require('./config');
-const { initDb } = require('./database');
-const routes = require('./routes');
+const config = require('./config/config');
+const apiRoutes = require('./routes');
+const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 app.use(express.json());
 
-// Initialize Database
-initDb();
+// Mount API routes under /api prefix
+app.use('/api', apiRoutes);
 
-// Register MVC Routes
-app.use(routes);
-
-// Centralized Error Handler
-app.use((err, req, res, next) => {
-    console.error('[Centralized Error Handler]', err);
-    res.status(500).json({ error: "Erro interno do servidor" });
-});
+// Centralized error handler middleware
+app.use(errorHandler);
 
 app.listen(config.port, () => {
     console.log(`Frankenstein LMS rodando na porta ${config.port}...`);
 });
 
-module.exports = app; // Export for testing/verification purposes
+module.exports = app;
