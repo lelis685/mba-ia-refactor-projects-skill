@@ -28,6 +28,7 @@ Use as heurísticas de `project_analysis.md` para guiar esta fase.
 
 1.  **Aplicar Padrões:** Use `architecture_guidelines.md` e `refactoring_playbook.md` para reestruturar o código.
     -   Extraia configurações para um módulo de config.
+        *   **Segurança de Credenciais (CRÍTICO):** Certifique-se de que a extração de credenciais **nunca** mantenha o segredo real ou de produção como fallback/valor padrão no código (ex: `process.env.KEY || "segredo_real"`). Não use placeholders genéricos no código como fallback (ex: `"change_me"`, `"default_dev_key"`). Em vez disso, extraia a credencial de forma limpa e direta do ambiente (sem fallback, resultando em `None`/`undefined`), ou garanta que uma exceção seja lançada caso a credencial obrigatória esteja ausente.
     -   Crie Models para a camada de dados.
     -   Crie Views/Routes para o roteamento e apresentação.
     -   Crie Controllers para a lógica de negócio.

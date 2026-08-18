@@ -1,15 +1,16 @@
-from flask import Flask, jsonify
+from flask import Flask
 from flask_cors import CORS
 from database import db
-from config import Config
 from routes.task_routes import task_bp
 from routes.user_routes import user_bp
 from routes.report_routes import report_bp
-import datetime
-import traceback
+import os, sys, json, datetime
 
 app = Flask(__name__)
-app.config.from_object(Config)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SECRET_KEY'] = 'super-secret-key-123'
 
 CORS(app)
 db.init_app(app)
@@ -17,12 +18,6 @@ db.init_app(app)
 app.register_blueprint(task_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(report_bp)
-
-@app.errorhandler(Exception)
-def handle_exception(e):
-    # Log the full stack trace
-    traceback.print_exc()
-    return jsonify({'error': 'Erro interno do servidor', 'message': str(e)}), 500
 
 @app.route('/health')
 def health():

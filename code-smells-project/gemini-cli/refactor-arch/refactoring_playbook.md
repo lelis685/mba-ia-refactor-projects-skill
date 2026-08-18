@@ -22,6 +22,16 @@ from config import SECRET_KEY
 app.config['SECRET_KEY'] = SECRET_KEY
 ```
 
+> ⚠️ **ATENÇÃO CRÍTICA SOBRE SEGREDOS REAIS E DE PRODUÇÃO:**
+> Ao extrair credenciais (como `SECRET_KEY`, chaves de API de terceiros, tokens de gateway ou senhas de bancos de dados), **nunca** mantenha o segredo real original ou de produção como valor padrão (*fallback*) no código. Também não utilize placeholders genéricos de fallback (como `"change_me_in_production"` ou `"dev-key-placeholder"`). A extração de segredos sensíveis deve ser feita de forma limpa e direta da variável de ambiente, forçando que ela venha estritamente do ambiente.
+>
+> *   **ERRADO (Vulnerável ou Poluído com placeholders):**
+>     `SECRET_KEY = os.getenv('SECRET_KEY', 'minha-chave-super-secreta-123')`
+>     `payment_key = process.env.PAYMENT_GATEWAY_KEY || "change_me_in_production"`
+> *   **CORRETO (Seguro e Limpo):**
+>     `SECRET_KEY = os.getenv('SECRET_KEY')` (sem fallback, o valor deve vir das variáveis de ambiente)
+>     `payment_key = process.env.PAYMENT_GATEWAY_KEY` (extraído diretamente do ambiente)
+
 ## 2. Separar Lógica de Negócio do Controller
 
 **Anti-pattern:** Rota com lógica complexa.

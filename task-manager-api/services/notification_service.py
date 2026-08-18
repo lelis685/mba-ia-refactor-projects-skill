@@ -1,24 +1,22 @@
 import smtplib
 from datetime import datetime
-from config import Config
 
 class NotificationService:
     def __init__(self):
         self.notifications = []
-        self.email_host = Config.SMTP_HOST
-        self.email_port = Config.SMTP_PORT
-        self.email_user = Config.SMTP_USER
-        self.email_password = Config.SMTP_PASSWORD
+        self.email_host = 'smtp.gmail.com'
+        self.email_port = 587
+        self.email_user = 'taskmanager@gmail.com'
+        self.email_password = 'senha123'
 
     def send_email(self, to, subject, body):
         try:
 
             server = smtplib.SMTP(self.email_host, self.email_port)
             server.starttls()
-            if self.email_user and self.email_password:
-                server.login(self.email_user, self.email_password)
+            server.login(self.email_user, self.email_password)
             message = f"Subject: {subject}\n\n{body}"
-            server.sendmail(self.email_user or 'noreply@taskmanager', to, message)
+            server.sendmail(self.email_user, to, message)
             server.quit()
             print(f"Email enviado para {to}")
             return True
