@@ -4,20 +4,30 @@ from database import db
 from routes.task_routes import task_bp
 from routes.user_routes import user_bp
 from routes.report_routes import report_bp
-import os, sys, json, datetime
+import config
+import datetime
+import traceback
 
 app = Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SECRET_KEY'] = 'super-secret-key-123'
+# Carrega todas as configurações do módulo config.py
+app.config.from_object(config)
 
 CORS(app)
 db.init_app(app)
 
+# Registra os blueprints das rotas
 app.register_blueprint(task_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(report_bp)
+
+# Manipulador centralizado de erros inesperados
+@app.errorhandler(Exception)
+def handle_unexpected_error(e):
+    # Imprime o stack trace completo no console para fins de logging
+    print("--- ERRO INESPERADO DETECTADO ---")
+    traceback.print_exc()
+    return {'error': 'Erro interno do servidor', 'message': str(e)}, 500
 
 @app.route('/health')
 def health():

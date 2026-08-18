@@ -1,8 +1,9 @@
 import sqlite3
 import os
+import config
 
 db_connection = None
-db_path = "loja.db"
+db_path = config.DATABASE_PATH
 
 def get_db():
     global db_connection

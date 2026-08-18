@@ -1,0 +1,3 @@
+from controllers.produto_controller import ProdutoController
+from controllers.usuario_controller import UsuarioController
+from controllers.pedido_controller import PedidoController

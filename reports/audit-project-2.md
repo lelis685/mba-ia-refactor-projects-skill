@@ -22,7 +22,7 @@ Recommendation: Mover todas as configurações sensíveis para variáveis de amb
 File: src/utils.js:14-21 (consumido em src/AppManager.js:84)
 Description: A função `badCrypto` implementa um algoritmo de hash customizado fraco e ineficiente, que realiza concatenação de partes de strings Base64 em um loop arbitrário de 10.000 iterações para depois truncar o resultado em 10 caracteres.
 Impact: Vulnerabilidade severa à quebra de hashes e colisões. Hashes curtos de 10 caracteres baseados em Base64 simples são extremamente fáceis de serem decifrados ou sofrerem ataques de dicionário e rainbow tables.
-Recommendation: Utilizar bibliotecas robustas e amplamente aceitas pela indústria para hash de senhas, como `bcrypt` ou o módulo nativo `crypto` do Node.js com algoritmos de hash seguros (como PBKDF2 ou scrypt).
+Recommendation: Utilizar os recursos nativos de criptografia do Node.js (`crypto.scrypt` ou `crypto.pbkdf2`) ou uma biblioteca amplamente estabelecida como `bcrypt` para gerar hashes de senhas robustos e salgados.
 
 ---
 
@@ -30,7 +30,7 @@ Recommendation: Utilizar bibliotecas robustas e amplamente aceitas pela indústr
 File: src/AppManager.js:31-182
 Description: Toda a lógica de roteamento Express, orquestração de requisições, regras de negócio (fluxo de pagamento, criação de usuário, associação de matrículas) e queries SQL diretas ao SQLite estão centralizadas em um único arquivo (`AppManager.js`) de forma inline.
 Impact: Baixa manutenibilidade, alta dificuldade para implementar testes unitários e acoplamento rígido ao SQLite. Modificar qualquer regra de negócio ou banco de dados exige alterar o arquivo que lida com o protocolo HTTP.
-Recommendation: Reestruturar o projeto utilizando o padrão arquitetural MVC/Clean Architecture. Separar o projeto em camadas bem definidas: rotas (`routes`), controladores (`controllers`), e modelos/repositórios (`models`), isolando a lógica de negócio das rotas HTTP e do driver do banco de dados.
+Recommendation: Reestruturar o projeto utilizando o padrão arquitetural MVC. Separar o projeto em camadas bem definidas: rotas (`routes`), controladores (`controllers`), e modelos (`models`), isolando a lógica de negócio das rotas HTTP e do driver do banco de dados.
 
 ---
 

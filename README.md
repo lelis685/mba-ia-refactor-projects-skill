@@ -30,9 +30,9 @@ A abordagem agnóstica é garantida por heurísticas que adaptam a refatoração
 
 A skill foi executada com sucesso nos três projetos, convertendo código monolítico em aplicações MVC mais seguras e organizadas.
 
--   **Projeto 1 (E-commerce / `code-smells-project`):** 8 achados (3 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver Injeção de SQL generalizada, vazamento de credenciais e acoplamento de notificações no controller.
--   **Projeto 2 (LMS / `ecommerce-api-legacy`):** 7 achados (2 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver "God Class", credenciais hardcoded e otimizar queries N+1.
--   **Projeto 3 (Task Manager / `task-manager-api`):** 7 achados (3 Críticos, 1 Alto, 3 Médios, 0 Baixos). Foco em resolver lógica de negócio nas rotas, credenciais hardcoded e melhorar a abstração dos models.
+-   **Projeto 1 (Loja Virtual API / `code-smells-project`):** 8 achados (3 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver Injeção de SQL generalizada, vazamento de credenciais (extraídas do ambiente de forma estrita, sem fallbacks/placeholders) e acoplamento de notificações no controller.
+-   **Projeto 2 (Frankenstein LMS API / `ecommerce-api-legacy`):** 7 achados (2 Críticos, 2 Altos, 2 Médios, 1 Baixo). Foco em resolver "God Class", credenciais hardcoded (extraídas do ambiente de forma estrita, sem fallbacks/placeholders) e otimizar queries N+1.
+-   **Projeto 3 (Task Manager API / `task-manager-api`):** 7 achados (3 Críticos, 1 Alto, 3 Médios, 0 Baixos). Foco em resolver lógica de negócio nas rotas, credenciais hardcoded (extraídas do ambiente de forma estrita, sem fallbacks/placeholders) e melhorar a abstração dos models.
 
 #### Checklist de Validação
 - [x] Stack tecnológica identificada corretamente nos 3 projetos.

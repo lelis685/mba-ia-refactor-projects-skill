@@ -1,7 +1,7 @@
 ================================
 ARCHITECTURE AUDIT REPORT
 ================================
-Project: Loja Virtual API
+Project: Loja Virtual API (code-smells-project)
 Stack:   Python + Flask (SQLite)
 Files:   4 analyzed | ~825 lines of code
 
